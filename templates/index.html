@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supply Chain Risk Intelligence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Background elements for visual richness -->
+        <div class="bg-orb orb-1"></div>
+        <div class="bg-orb orb-2"></div>
+
+        <header class="glass-header">
+            <div class="logo">
+                <div class="logo-icon"></div> SC-Risk<span class="highlight">Intelligence</span>
+            </div>
+            <nav>
+                <a href="#" class="active">Risk Predictor</a>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar">Admin</div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="glass-pane form-panel">
+                <div class="panel-header">
+                    <h2>Shipment Parameters</h2>
+                    <p class="subtitle">Enter logistics data to assess disruption probability using the AI model.</p>
+                </div>
+                
+                <form id="prediction-form">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label>Origin Port</label>
+                            <select name="Origin_Port" required>
+                                <option value="Singapore">Singapore</option>
+                                <option value="Shanghai">Shanghai</option>
+                                <option value="Rotterdam">Rotterdam</option>
+                                <option value="Los Angeles">Los Angeles</option>
+                                <option value="Busan">Busan</option>
+                                <option value="Dubai">Dubai</option>
+                                <option value="Antwerp">Antwerp</option>
+                                <option value="Hamburg">Hamburg</option>
+                                <option value="Marseille">Marseille</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Destination Port</label>
+                            <select name="Destination_Port" required>
+                                <option value="Los Angeles">Los Angeles</option>
+                                <option value="Shanghai">Shanghai</option>
+                                <option value="Rotterdam">Rotterdam</option>
+                                <option value="Singapore">Singapore</option>
+                                <option value="Busan">Busan</option>
+                                <option value="Dubai">Dubai</option>
+                                <option value="Antwerp">Antwerp</option>
+                                <option value="Hamburg">Hamburg</option>
+                                <option value="Marseille">Marseille</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Transport Mode</label>
+                            <select name="Transport_Mode" required>
+                                <option value="Sea">Sea</option>
+                                <option value="Air">Air</option>
+                                <option value="Rail">Rail</option>
+                                <option value="Road">Road</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Product Category</label>
+                            <select name="Product_Category" required>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Automotive">Automotive</option>
+                                <option value="Pharmaceuticals">Pharmaceuticals</option>
+                                <option value="Perishables">Perishables</option>
+                                <option value="Textiles">Textiles</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Weather Condition</label>
+                            <select name="Weather_Condition" required>
+                                <option value="Clear">Clear</option>
+                                <option value="Fog">Fog</option>
+                                <option value="Rain">Rain</option>
+                                <option value="Storm">Storm</option>
+                                <option value="Hurricane">Hurricane</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Distance (km)</label>
+                            <input type="number" step="0.01" name="Distance_km" value="5000.00" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Weight (MT)</label>
+                            <input type="number" step="0.01" name="Weight_MT" value="200.00" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Fuel Price Index</label>
+                            <input type="number" step="0.01" name="Fuel_Price_Index" value="2.50" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Geopolitical Risk (0-10)</label>
+                            <input type="number" step="0.1" name="Geopolitical_Risk_Score" value="5.0" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Carrier Reliability (0-1)</label>
+                            <input type="number" step="0.01" name="Carrier_Reliability_Score" value="0.85" required>
+                        </div>
+                        <div class="input-group full-width">
+                            <label>Lead Time (Days)</label>
+                            <input type="number" step="0.1" name="Lead_Time_Days" value="14.0" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="primary-btn">
+                        <span class="btn-text">Run ML Assessment</span>
+                        <div class="spinner disable"></div>
+                    </button>
+                </form>
+            </div>
+
+            <div class="glass-pane result-panel">
+                 <div class="panel-header">
+                    <h2>Prediction Results</h2>
+                    <p class="subtitle">AI-driven actionable insights</p>
+                </div>
+                <div class="assessment-section empty-state" id="assessment-view">
+                    <div class="icon-pulse">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                        </svg>
+                    </div>
+                    <p>Awaiting shipment constraints...</p>
+                </div>
+
+                <div class="assessment-section results-state" style="display: none;" id="results-view">
+                    <!-- Dynamic details injected by JS -->
+                    <div id="risk-gauge" class="risk-gauge">
+                        <svg class="circular-chart" viewBox="0 0 36 36">
+                          <path class="circle-bg"
+                            d="M18 2.0845
+                              a 15.9155 15.9155 0 0 1 0 31.831
+                              a 15.9155 15.9155 0 0 1 0 -31.831"
+                          />
+                          <path class="circle" id="risk-circle-path"
+                            stroke-dasharray="0, 100"
+                            d="M18 2.0845
+                              a 15.9155 15.9155 0 0 1 0 31.831
+                              a 15.9155 15.9155 0 0 1 0 -31.831"
+                          />
+                          <text x="18" y="20.35" class="percentage" id="risk-percentage">0%</text>
+                        </svg>
+                    </div>
+                    
+                    <div class="risk-details">
+                        <h3 id="risk-label">High Risk</h3>
+                        <p class="risk-msg" id="risk-msg">A disruption is likely to occur based on the current parameters.</p>
+                        
+                        <div class="alert-box" id="system-msg">
+                            <!-- Backend message (fallback vs actual model) -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Script to handle interactions -->
+    <script src="/static/main.js"></script>
+</body>
+</html>
